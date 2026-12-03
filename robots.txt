@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kotoba-telop.vbarson.net/sitemap.xml
