@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f7f4" />
+  <title>ことばテロップ — 字幕入り動画をかんたん作成</title>
+  <link rel="icon" type="image/png" href="images/kotoba-telop-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#" aria-label="ことばテロップ"><img class="brand-logo" src="images/kotoba-telop-logo.png" alt="ことばテロップ"></a><div class="top-actions"><button class="help-button" type="button" title="使い方" aria-label="使い方">使い方</button></div></header>
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle"><div class="help-dialog-header"><h2 id="helpTitle">使い方</h2><button id="closeHelp" type="button" class="help-close" aria-label="閉じる">×</button></div><ol class="help-steps"><li><strong>動画の向きを選ぶ</strong><span>横動画用または縦動画用を選択します。</span></li><li><strong>動画をアップロード</strong><span>字幕を付けたい動画を読み込みます。アップロードした動画はサイト側に保存されません。</span></li><li><strong>字幕を入力</strong><span>台本入力モードは改行ごとに字幕になります。時間+台本入力モードはSRT/VTT形式で入力できます。</span></li><li><strong>表示タイミングを調整</strong><span>台本入力モードでは、字幕ごとの開始・終了時刻を「字幕の表示タイミング」で調整します。</span></li><li><strong>プレビュー</strong><span>動画を再生・シークして、字幕の表示を確認します。</span></li><li><strong>書き出し</strong><span>動画形式を選び、字幕付き動画を書き出します。</span></li></ol></dialog>
+  <main>
+    <section class="intro"><div class="eyebrow">ONE VIDEO, ONE WORKSPACE</div><h1>動画に字幕をかんたん挿入</h1><p>あなたの動画に字幕を付けます。</p></section>
+    <div class="profile-tabs" role="tablist" aria-label="動画の向き"><button class="profile-tab active" role="tab" aria-selected="true" data-profile="horizontal"><span class="tab-platform">横向き</span><strong>横動画用</strong><small>16:9</small></button><button class="profile-tab" role="tab" aria-selected="false" data-profile="vertical"><span class="tab-platform">縦向き</span><strong>縦動画用</strong><small>9:16（Shorts / TikTok）</small></button></div>
+    <div class="workspace">
+      <section class="editor-column">
+        <div class="panel video-panel"><div class="panel-heading"><div class="step">01</div><div><h2 id="uploadHeading">動画をアップロード</h2><p>字幕を付けたい動画をアップロードしてください。<br>アップロードした動画はサイト側に保存されません。</p></div><span id="videoBadge" class="file-badge hidden">読み込み済み</span></div>
+          <div id="dropZone" class="drop-zone"><input id="videoInput" type="file" accept="video/*" hidden><div class="upload-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v5h14v-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong>動画をここにドロップ</strong><span>または</span><button id="chooseVideo" class="secondary-button">ファイルを選択</button><small>MP4・MOV・WebMに対応</small></div>
+          <div id="videoWrap" class="video-wrap hidden"><video id="video" playsinline></video><button id="replaceVideo" class="replace-button">動画を変更</button><div class="video-controls"><button id="playButton" class="play-button" aria-label="再生">▶</button><span id="currentTime">00:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="totalTime">00:00</span></div></div>
+          <div class="video-meta"><span>出力サイズ</span><strong id="ratioBadge">横 16:9</strong></div>
+        </div>
+        <div class="panel captions-panel"><div class="panel-heading"><div class="step">02</div><div><h2>字幕を入力</h2><p>字幕テキストと表示時刻はタブごとに管理</p></div><button id="sampleButton" class="text-button">例を入れる ↗</button></div><label class="caption-mode-label">入力形式<select id="captionMode"><option value="free">台本入力モード</option><option value="timed">時間+台本入力モード</option></select></label><p id="captionModeHint" class="format-hint caption-mode-hint">台本を入力したあと、下の「字幕の表示タイミング」で各字幕の開始・終了時刻を調整してください。<br>初期設定では動画全体に均等に割り当てられます。</p><div class="textarea-wrap"><textarea id="captions" placeholder="字幕テキストを貼り付けてください。&#10;&#10;例：&#10;今日は、新しい動画を作ります。&#10;字幕をつけてみましょう。" spellcheck="false"></textarea><div class="textarea-footer"><span id="captionInputHint">改行ごとに字幕を区切ります</span><span><b id="captionCount">0</b> 件</span></div></div><div class="caption-import"><input id="subtitleInput" type="file" accept=".srt,.vtt,text/vtt" hidden><button id="subtitleFileButton" class="secondary-button">SRT / VTT ファイルを読み込む</button></div><div id="timingPanel" class="timing-panel"><div class="timing-heading"><strong>字幕の表示タイミング</strong><span id="timingFormat">字幕を入力すると表示</span></div><div id="timingRows" class="timing-rows"><div class="timing-empty">自由記入した字幕の表示時刻を表示します</div></div></div><div class="design-heading"><strong>表示スタイル</strong><span>字幕の見た目を選べます</span></div><div class="style-presets" role="group" aria-label="表示スタイル"><button type="button" class="style-preset selected" data-style="plain" aria-pressed="true"><span class="style-swatch style-swatch-plain">字幕</span><span>シンプル</span></button><button type="button" class="style-preset" data-style="shadow" aria-pressed="false"><span class="style-swatch style-swatch-shadow">字幕</span><span>影付き</span></button><button type="button" class="style-preset" data-style="yellow" aria-pressed="false"><span class="style-swatch style-swatch-yellow">字幕</span><span>強調</span></button></div><input id="captionStyle" type="hidden" value="plain"><div class="caption-settings"><label class="setting-select">表示位置<select id="captionPosition"><option value="bottom">下</option><option value="middle">中央</option><option value="top">上</option></select></label><div class="font-settings"><label>フォント<select id="captionFont"><option value="sans">ゴシック</option><option value="system">システム標準</option><option value="serif">明朝</option></select></label><button id="loadLocalFonts" type="button" class="secondary-button font-load-button">PC内フォントを読み込む</button></div><div class="color-setting-group"><strong>文字色</strong><div class="color-setting-controls"><label class="color-picker-label" aria-label="文字色"><input id="captionTextColor" type="color" value="#ffffff"></label><label class="opacity-control"><span>透過率</span><input id="captionTextTransparency" type="range" min="0" max="100" value="0"><output id="captionTextTransparencyValue">0%</output><small>0% 不透明 / 100% 透明</small></label></div></div><div class="color-setting-group"><strong>塗りつぶし色</strong><div class="color-setting-controls"><label class="color-picker-label" aria-label="塗りつぶし色"><input id="captionFillColor" type="color" value="#10130f"></label><label class="opacity-control"><span>透過率</span><input id="captionFillTransparency" type="range" min="0" max="100" value="18"><output id="captionFillTransparencyValue">18%</output><small>0% 不透明 / 100% 透明</small></label></div></div><label class="size-setting">文字サイズ<input id="captionFontSize" type="range" min="12" max="40" value="17"><span id="captionFontSizeValue">17 px</span></label></div></div></section>
+      <aside class="preview-column"><div class="preview-top"><h2>プレビュー</h2><span id="previewProfile" class="live-pill">横動画用</span></div><div id="previewFrame" class="preview-frame landscape"><video id="previewVideo" muted playsinline></video><div id="previewEmpty" class="preview-empty"><div class="preview-empty-icon">▶</div><span>動画を選ぶと<br>ここに表示されます</span></div><div id="previewCaption" class="preview-caption hidden"></div></div><div class="preview-note"><span class="sparkle">✦</span><span>再生やシークで字幕を確認してから<br>このタブの動画を書き出せます</span></div><div class="export-card"><div><strong id="exportHeading">横動画用に書き出し</strong><p>この形式の動画を字幕付きで保存します</p></div><label class="format-select-label">動画形式<select id="outputFormat" aria-label="動画形式"></select></label><p id="formatHint" class="format-hint">このブラウザで書き出せる形式を表示しています</p><button id="exportButton" class="export-button" disabled><span>動画を書き出す</span><span class="arrow">→</span></button><div id="exportProgress" class="export-progress hidden"><div class="progress-track"><div id="progressBar"></div></div><span id="progressLabel">書き出し中…</span></div><a id="downloadLink" class="download-link hidden" download>動画をダウンロード</a><p class="export-hint">書き出し中はこの画面を開いたままにしてください</p></div></aside>
+    </div>
+    <div class="privacy-note"><span>🔒</span>動画は一時的に読み込み、ブラウザを閉じると消えます。サーバーには送信されません。</div>
+  </main>
+  <footer class="site-footer">©2026 Barson as a Service</footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

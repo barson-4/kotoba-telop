@@ -1,0 +1,16 @@
+# Local-only preview and fixture tools
+/preview-local.ps1
+/generate-fixture.html
+
+# Test clips and exported videos
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.ogv
+*.ogg
+
+# OS files
+.DS_Store
+Thumbs.db
